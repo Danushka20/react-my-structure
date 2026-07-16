@@ -1,0 +1,59 @@
+import AppLayout from '@/components/layout/AppLayout'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { useDarkMode } from '@/hooks/base/commonHooks'
+
+const stack = [
+  'React 19 + Vite',
+  'React Router DOM',
+  'Axios (configured)',
+  'Tailwind CSS v4',
+  'shadcn/ui components',
+  'Sonner toasts',
+  '60+ common hooks',
+  'CRUD factory (createResourceHooks)',
+]
+
+export default function HomePage() {
+  const { isDark, toggle } = useDarkMode()
+
+  return (
+    <AppLayout>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">React Frontend Starter</h1>
+          <p className="text-sm text-muted-foreground">
+            Clone → npm install → npm run dev. Everything is pre-wired.
+          </p>
+        </div>
+        <Button variant="outline" onClick={toggle}>
+          {isDark ? 'Light mode' : 'Dark mode'}
+        </Button>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Included out of the box</CardTitle>
+          <CardDescription>
+            Laravel API ready. Add your resource folders and start building.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {stack.map((item) => (
+              <li key={item} className="rounded-md border px-3 py-2 text-sm">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+    </AppLayout>
+  )
+}
