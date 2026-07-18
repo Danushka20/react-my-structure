@@ -1,21 +1,13 @@
 /**
- * Example: copy to hooks/product/productHooks.js
+ * Template notes — real Product CRUD lives at:
  *
- * import { useNavigate } from 'react-router-dom'
- * import { toast } from 'sonner'
- * import ProductService from '@/services/all/product/ProductService'
- * import { createResourceHooks } from '@/hooks/base/commonHooks'
+ *   services/all/product/ProductService.js
+ *   hooks/product/productHooks.js
+ *   pages/products/ProductListPage.jsx
+ *   pages/products/ProductFormPage.jsx
+ *   pages/products/ProductViewPage.jsx
  *
- * export const {
- *   useList: useProducts,
- *   useItem: useProduct,
- *   useForm: useProductForm,
- * } = createResourceHooks(ProductService, {
- *   resourceName: 'Product',
- *   listPath: '/products',
- *   useNavigate,
- *   notify: { success: toast.success, error: toast.error },
- * })
+ * Copy those folders and rename Product → YourResource.
  */
 
 export {}

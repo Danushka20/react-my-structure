@@ -2,17 +2,17 @@ import { createBaseApi } from '@/api/base/baseApi'
 
 /**
  * Shared CRUD service — mirrors BaseRepository on the backend.
- * Uses api/ layer for HTTP calls.
  *
  * @implements {import('./BaseServiceInterface').BaseServiceInterface}
  */
 class BaseService {
   /**
    * @param {string} resource  API path, e.g. '/items'
+   * @param {ReturnType<typeof createBaseApi>} [apiLayer]
    */
-  constructor(resource) {
+  constructor(resource, apiLayer) {
     this.resource = resource
-    Object.assign(this, createBaseApi(resource))
+    Object.assign(this, apiLayer ?? createBaseApi(resource))
   }
 }
 

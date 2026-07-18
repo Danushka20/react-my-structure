@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
 import { Button } from '@/components/ui/button'
 import {
@@ -17,7 +18,7 @@ const stack = [
   'shadcn/ui components',
   'Sonner toasts',
   '60+ common hooks',
-  'CRUD factory (createResourceHooks)',
+  'Product CRUD template',
 ]
 
 export default function HomePage() {
@@ -32,16 +33,21 @@ export default function HomePage() {
             Clone → npm install → npm run dev. Everything is pre-wired.
           </p>
         </div>
-        <Button variant="outline" onClick={toggle}>
-          {isDark ? 'Light mode' : 'Dark mode'}
-        </Button>
+        <div className="flex gap-2">
+          <Button asChild>
+            <Link to="/products">Open Products CRUD</Link>
+          </Button>
+          <Button variant="outline" onClick={toggle}>
+            {isDark ? 'Light mode' : 'Dark mode'}
+          </Button>
+        </div>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Included out of the box</CardTitle>
           <CardDescription>
-            Laravel API ready. Add your resource folders and start building.
+            Laravel API ready. Products CRUD is wired as a copy-paste template.
           </CardDescription>
         </CardHeader>
         <CardContent>

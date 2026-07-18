@@ -14,6 +14,9 @@ export default function AppLayout({ children }) {
             <Link to="/" className="hover:text-foreground">
               Home
             </Link>
+            <Link to="/products" className="hover:text-foreground">
+              Products
+            </Link>
           </nav>
         </div>
       </header>

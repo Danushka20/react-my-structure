@@ -1815,6 +1815,7 @@ export function createResourceHooks(service, config = {}) {
     created: messages.created ?? `${label} created`,
     updated: messages.updated ?? `${label} updated`,
     createError: messages.createError ?? `Failed to create ${labelLower}`,
+    updateError: messages.updateError ?? `Failed to update ${labelLower}`,
     bulkDeleted: messages.bulkDeleted ?? `${label}s deleted`,
     bulkUpdated: messages.bulkUpdated ?? `${label}s updated`,
     bulkDeleteError: messages.bulkDeleteError ?? `Failed to delete ${labelLower}s`,
